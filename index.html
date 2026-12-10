@@ -1,1287 +1,150 @@
+<!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title> Noman - Portfolio</title>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --primary-color: #2563eb;
-            --secondary-color: #1e40af;
-            --accent-color: #3b82f6;
-            --text-dark: #1f2937;
-            --text-light: #6b7280;
-            --bg-light: #f9fafb;
-            --white: #ffffff;
-        }
-
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            line-height: 1.6;
-            color: var(--text-dark);
-            overflow-x: hidden;
-        }
-
-        /* Navigation */
-        nav {
-            position: fixed;
-            top: 0;
-            width: 100%;
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
-            z-index: 1000;
-            padding: 1rem 0;
-        }
-
-        .nav-container {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0 2rem;
-        }
-
-        .logo {
-            font-size: 1.5rem;
-            font-weight: bold;
-            color: var(--primary-color);
-        }
-
-        .nav-links {
-            display: flex;
-            list-style: none;
-            gap: 2rem;
-        }
-
-        .nav-links a {
-            text-decoration: none;
-            color: var(--text-dark);
-            font-weight: 500;
-            transition: color 0.3s;
-        }
-
-        .nav-links a:hover {
-            color: var(--primary-color);
-        }
-
-        /* Hero Section */
-        .hero {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            padding: 80px 1rem 40px;
-        }
-
-        .hero-content {
-            max-width: 1200px;
-            margin: 0 auto;
-            display: grid;
-            grid-template-columns: 1fr 200px;
-            gap: 3rem;
-            align-items: center;
-        }
-
-        .hero-text {
-            text-align: left;
-        }
-
-        .hero-photo-container {
-            display: flex;
-            justify-content: flex-end;
-        }
-
-        .hero-photo {
-            width: 180px;
-            height: 360px;
-           
-            object-fit: cover;
-       
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-            animation: fadeInUp 1s ease-out;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            animation: fadeInUp 1s ease-out;
-        }
-
-        .hero .subtitle {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            opacity: 0.95;
-        }
-
-        .hero .description {
-            font-size: 1.1rem;
-            margin-bottom: 2rem;
-            opacity: 0.9;
-        }
-
-        .hero-social-icons {
-            display: flex;
-            gap: 1.5rem;
-            margin: 2rem 0;
-            flex-wrap: wrap;
-        }180px;
-            height: 180px;
-            border-radius: 30%;
-            object-fit: cover;
-            border: 6px solid rgba(255, 255, 255, 0.3);
-            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
-            animation: fadeInUp 1s ease-out;
-        }
-
-        .hero h1 {
-            font-size: 3.5rem;
-            margin-bottom: 1rem;
-            animation: fadeInUp 1s ease-out;
-        }
-
-        .hero .subtitle {
-            font-size: 1.5rem;
-            margin-bottom: 1rem;
-            opacity: 0.95;
-        }
-
-        .hero .description {
-            font-size: 1.1rem;
-            max-width: 800px;
-            margin: 0 auto 2rem;
-            opacity: 0.9;
-        }
-
-        .hero-social-icons {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin: 2rem 0;
-            flex-wrap: wrap;
-        }
-
-        .hero-icon {
-            width: 50px;
-            height: 50px;
-            background: rgba(255, 255, 255, 0.2);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            color: white;
-            transition: all 0.3s ease;
-            backdrop-filter: blur(10px);
-        }
-
-        .hero-icon:hover {
-            background: rgba(255, 255, 255, 0.9);
-            color: var(--primary-color);
-            transform: translateY(-5px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
-        }
-
-        .cta-buttons {
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .btn {
-            padding: 12px 30px;
-            border-radius: 25px;
-            text-decoration: none;
-            font-weight: 600;
-            transition: all 0.3s;
-            display: inline-block;
-        }
-
-        .btn-primary {
-            background: white;
-            color: var(--primary-color);
-        }
-
-        .btn-primary:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
-        }
-
-        .btn-secondary {
-            background: transparent;
-            color: white;
-            border: 2px solid white;
-        }
-
-        .btn-secondary:hover {
-            background: white;
-            color: var(--primary-color);
-        }
-
-        /* Section Styles */
-        section {
-            padding: 10px 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-
-        section h2 {
-            font-size: 2.5rem;
-            margin-bottom: 3rem;
-            text-align: center;
-            color: var(--text-dark);
-            position: relative;
-        }
-
-        section h2::after {
-            content: '';
-            display: block;
-            width: 80px;
-            height: 4px;
-            background: var(--primary-color);
-            margin: 1rem auto 0;
-            border-radius: 2px;
-        }
-
-        /* About Section */
-        .about-content {
-            display: block;
-        }
-        
-        .about-text {
-            max-width: 1200px;
-            margin: 0 auto;
-        }
-        
-        .about-text h3 {
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-            font-size: 1.8rem;
-        }
-        
-        .about-text p {
-            color: var(--text-light);
-            margin-bottom: 1rem;
-            font-size: 1.1rem;
-            line-height: 1.8;
-        }
-
-
-        /* Education Section */
-        .education-grid {
-            display: grid;
-            gap: 2rem;
-        }
-
-        .education-card {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-
-        .education-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-        }
-
-        .education-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: start;
-            margin-bottom: 1rem;
-        }
-
-        .education-title {
-            font-size: 1.4rem;
-            color: var(--primary-color);
-            font-weight: 600;
-        }
-
-        .education-date {
-            color: var(--text-light);
-            font-size: 0.9rem;
-        }
-
-        .education-institution {
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-
-        .education-details {
-            color: var(--text-light);
-            margin-top: 1rem;
-        }
-
-        .education-details li {
-            margin-bottom: 0.5rem;
-        }
-
-        /* Skills Section */
-        .skills-container {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
-        }
-
-        .skill-category {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        .skill-category h3 {
-            color: var(--primary-color);
-            margin-bottom: 1.5rem;
-            font-size: 1.3rem;
-        }
-
-        .skill-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-        }
-
-        .skill-tag {
-            background: var(--bg-light);
-            padding: 0.5rem 1rem;
-            border-radius: 20px;
-            font-size: 0.9rem;
-            color: var(--text-dark);
-            transition: all 0.3s;
-        }
-
-        .skill-tag:hover {
-            background: var(--primary-color);
-            color: white;
-            transform: translateY(-2px);
-        }
-
-        /* Research Section */
-        .research-grid {
-            display: grid;
-            gap: 2rem;
-        }
-
-        .research-item {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            border-left: 4px solid var(--primary-color);
-        }
-
-        .research-item h3 {
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-        }
-
-        .research-item p {
-            color: var(--text-light);
-            margin-bottom: 0.5rem;
-        }
-
-        /* Publications Section */
-        .publication-item {
-            background: white;
-            padding: 1.5rem;
-            margin-bottom: 1.5rem;
-            border-radius: 10px;
-            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
-            border-left: 4px solid var(--accent-color);
-        }
-
-        .publication-title {
-            font-weight: 600;
-            color: var(--text-dark);
-            margin-bottom: 0.5rem;
-        }
-
-        .publication-details {
-            color: var(--text-light);
-            font-size: 0.95rem;
-        }
-
-        /* Projects Section */
-        .projects-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 2rem;
-        }
-
-        .project-card {
-            background: white;
-            border-radius: 15px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-
-        .project-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
-        }
-
-        .project-content {
-            padding: 2rem;
-        }
-
-        .project-title {
-            font-size: 1.3rem;
-            color: var(--primary-color);
-            margin-bottom: 1rem;
-        }
-
-        .project-description {
-            color: var(--text-light);
-            margin-bottom: 1rem;
-        }
-
-        .project-tech {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 1rem;
-        }
-
-        .tech-badge {
-            background: var(--bg-light);
-            padding: 0.3rem 0.8rem;
-            border-radius: 15px;
-            font-size: 0.85rem;
-            color: var(--primary-color);
-        }
-
-        /* Contact Section */
-        .contact-container {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 3rem;
-            align-items: start;
-        }
-
-        .contact-info {
-            background: white;
-            padding: 2rem;
-            border-radius: 15px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            margin-bottom: 1.5rem;
-            padding: 1rem;
-            background: var(--bg-light);
-            border-radius: 10px;
-        }
-
-        .contact-icon {
-            font-size: 1.5rem;
-        }
-
-        .contact-details h4 {
-            color: var(--text-dark);
-            margin-bottom: 0.3rem;
-        }
-
-        .contact-details a {
-            color: var(--primary-color);
-            text-decoration: none;
-        }
-
-        .social-links-section {
-            display: flex;
-            gap: 1rem;
-            flex-wrap: wrap;
-        }
-
-        .social-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            padding: 0.8rem 1.5rem;
-            background: var(--primary-color);
-            color: white;
-            text-decoration: none;
-            border-radius: 25px;
-            transition: all 0.3s;
-        }
-
-        .social-link:hover {
-            background: var(--secondary-color);
-            transform: translateY(-3px);
-        }
-
-        /* Footer */
-        footer {
-            background: var(--text-dark);
-            color: white;
-            text-align: center;
-            padding: 2rem;
-        }
-
-        /* Animations */
-        @keyframes fadeInUp {
-            from {
-                opacity: 0;
-                transform: translateY(30px);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0);
-            }
-        }
-        /* Awards Grid - 3 columns */
-        .awards-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 2rem;
-        }
-        .hero-email {
-            font-size: 1rem;
-            margin-bottom: 1rem;
-            opacity: 0.95;
-        }
-        
-        .hero-email a {
-            color: white;
-            text-decoration: none;
-            transition: opacity 0.3s;
-        }
-        
-        .hero-email a:hover {
-            opacity: 0.8;
-            text-decoration: underline;
-        }
-        /* Project Image Slider */
-.project-slider {
-    position: relative;
-    width: 100%;
-    height: 200px;
-    overflow: hidden;
-    border-radius: 15px 15px 0 0;
-    background: var(--bg-light);
-}
-
-.slider-images {
-    display: flex;
-    transition: transform 0.5s ease;
-    height: 100%;
-}
-
-.slider-image {
-    min-width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.slider-nav {
-    position: absolute;
-    bottom: 10px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    gap: 8px;
-    z-index: 10;
-}
-
-.slider-dot {
-    width: 10px;
-    height: 10px;
-    border-radius: 50%;
-    background: rgba(255, 255, 255, 0.5);
-    cursor: pointer;
-    transition: all 0.3s;
-}
-
-.slider-dot.active {
-    background: white;
-    width: 24px;
-    border-radius: 5px;
-}
-
-.slider-arrow {
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
-    background: rgba(0, 0, 0, 0.5);
-    color: white;
-    border: none;
-    width: 40px;
-    height: 40px;
-    border-radius: 50%;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 20px;
-    transition: all 0.3s;
-    z-index: 10;
-}
-
-.slider-arrow:hover {
-    background: rgba(0, 0, 0, 0.8);
-}
-
-.slider-arrow.prev {
-    left: 10px;
-}
-
-.slider-arrow.next {
-    right: 10px;
-}
-        /* Responsive */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-            }
-
-            .hero h1 {
-                font-size: 2.5rem;
-            }
-
-            .hero .subtitle {
-                font-size: 1.2rem;
-            }
-
-            .hero-photo {
-                width: 150px;
-                height: 150px;
-            }
-
-            .hero-social-icons {
-                gap: 1rem;
-            }
-
-            .hero-icon {
-                width: 45px;
-                height: 45px;
-            }
-
-            .about-content,
-            .contact-container {
-                grid-template-columns: 1fr;
-            }
-
-            .stats {
-                grid-template-columns: 1fr;
-            }
-            .awards-grid {
-        grid-template-columns: 1fr;
-            }
-
-            section {
-                padding: 60px 1rem;
-            }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muhammad Noman</title>
+<meta name="claude:search" content="A personal homepage laid out like a clean one-page resume. Navy name and section headings with thin rules, a contact line with small icons, dated entries with square bullets, a skills table, projects, publications with links, and honors. Similar to a LaTeX CV or academic resume website.">
+<meta name="description" content="Muhammad Noman: medical imaging, deep learning and GPU-accelerated real-time imaging (ultrasound and OCT). Post-MS Researcher at DGIST.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Same look as the PDF CV: navy headings with trailing rules, gray meta, square navy bullets, dates flush right. */
+:root{color-scheme:light;--navy:#1A3A6B;--link:#2A62B5;--ink:#1D1F23;--gray:#6E737B;--rule:#2E3B4E;--soft:#D5D9E0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.55 "Source Sans 3","Segoe UI",Arial,sans-serif;overflow-x:clip}
+main{max-width:900px;margin:0 auto;padding:56px 24px 72px}
+a{color:var(--link);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:2px solid var(--link);outline-offset:2px}
+header{text-align:center;padding-bottom:18px;border-bottom:2px solid var(--navy)}
+h1{font-size:clamp(34px,6vw,46px);line-height:1.1;font-weight:700;color:var(--navy);margin:0 0 10px;letter-spacing:-.005em}
+.contact{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 0;font-size:15px;color:var(--ink)}
+.contact span{display:inline-flex;align-items:center;gap:6px;padding:0 12px;border-left:1px solid var(--soft)}
+.contact span:first-child{border-left:0}
+.contact svg{width:14px;height:14px;fill:var(--ink);flex:none}
+h2{display:flex;align-items:center;gap:12px;font-size:16px;font-weight:700;letter-spacing:.02em;text-transform:uppercase;color:var(--navy);margin:34px 0 12px}
+h2::after{content:"";flex:1;height:1px;background:var(--rule)}
+p{margin:0 0 10px}
+.e{margin:0 0 14px}
+.eh{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;align-items:baseline}
+.eh b{font-weight:700}
+.meta{color:var(--gray)}
+.meta i{font-style:normal;color:var(--soft);margin:0 7px}
+.date{color:var(--gray);font-size:15px;white-space:nowrap;text-align:right}
+ul{margin:4px 0 0;padding:0;list-style:none}
+li{position:relative;padding-left:20px;margin:2px 0}
+li::before{content:"";position:absolute;left:2px;top:.58em;width:8px;height:8px;background:var(--navy)}
+li b{font-weight:700}
+.tb{display:grid;grid-template-columns:130px minmax(0,1fr);gap:3px 20px}
+.tb dt{font-weight:700;color:var(--navy)}
+.tb dd{margin:0}
+@media(max-width:560px){.tb{grid-template-columns:minmax(0,1fr)}.tb dd{margin-bottom:8px}}
+.pj{margin:0 0 12px}
+.pj .eh{display:block}
+.pj .tags{color:var(--gray);font-size:15px}
+.pj .tags::before{content:"";display:inline-block;width:1px;height:14px;background:var(--soft);margin:0 10px;vertical-align:-2px}
+.pub{margin:0 0 10px}
+.pub .au{color:var(--gray);font-size:15px}
+.pub .au b{color:var(--ink)}
+.pub .ti b{font-weight:700}
+.pub .ti em{font-style:italic}
+.hr{display:flex;justify-content:space-between;gap:16px;margin:3px 0}
+.hr .meta{font-size:15px}
+footer{margin-top:44px;padding-top:14px;border-top:1px solid var(--soft);font-size:14.5px;color:var(--gray);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:560px){main{padding-top:36px}.contact span{border-left:0;padding:0 8px}.eh{grid-template-columns:minmax(0,1fr)}.date{text-align:left}}
+</style>
 </head>
 <body>
-    <!-- Navigation -->
-    <nav>
-        <div class="nav-container">
-            <div class="logo">Muhammad Noman</div>
-            <ul class="nav-links">
-                <li><a href="#about">About</a></li>
-                <li><a href="#education">Education</a></li>
-                <li><a href="#research">Research</a></li>
-                <li><a href="#publications">Publications</a></li>
-                <li><a href="#skills">Skills</a></li>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#contact">Contact</a></li>
-            </ul>
-        </div>
-    </nav>
+<main>
 
-    <!-- Hero Section -->
-    <section class="hero">
-        <div class="hero-content">
-            <div class="hero-text">
-                <h1>Muhammad Noman</h1>
-                <p class="subtitle">Graduate Research Student</p>
-                <p class="hero-email">
-                    <a href="mailto:noman@dgist.ac.kr">noman@dgist.ac.kr</a> 
-                </p>
-                <p class="description">
-                    MS in Robotics Engineering from DGIST | BSc in Software Engineering from USTB | Specializing in GPU-Accelerated Medical Imaging, 
-                    Real-time Parallel Signals Processing
-                </p>
-                
-                <!-- Social Icons -->
-                <div class="hero-social-icons">
-                    <a href="https://github.com/engrmnoman" target="_blank" class="hero-icon" title="GitHub">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
-                        </svg>
-                    </a>
-                    <a href="https://linkedin.com/in/engrmnoman" target="_blank" class="hero-icon" title="LinkedIn">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"/>
-                        </svg>
-                    </a>
-                    <a href="#" target="_blank" class="hero-icon" title="Google Scholar">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 24a7 7 0 1 1 0-14 7 7 0 0 1 0 14zm0-24L0 9.5l4.838 3.94A8 8 0 0 1 12 9a8 8 0 0 1 7.162 4.44L24 9.5z"/>
-                        </svg>
-                    </a>
-                    <a href="#" target="_blank" class="hero-icon" title="ResearchGate">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M19.586 0c-.818 0-1.508.19-2.073.565-.563.377-.97.936-1.213 1.68a3.193 3.193 0 0 0-.112.437 8.365 8.365 0 0 0-.078.53 9 9 0 0 0-.05.727c-.01.282-.013.621-.013 1.016a31.121 31.121 0 0 0 .014 1.017 9 9 0 0 0 .05.727 7.946 7.946 0 0 0 .077.53h-.005a3.334 3.334 0 0 0 .113.438c.245.743.65 1.303 1.214 1.68.565.376 1.256.564 2.075.564.8 0 1.536-.213 2.105-.603.57-.39.94-.916 1.175-1.65.076-.235.135-.558.177-.93a10.9 10.9 0 0 0 .043-1.207v-.82c0-.095-.047-.142-.14-.142h-3.064c-.094 0-.14.047-.14.141v.956c0 .094.046.14.14.14h1.666c.056 0 .084.028.084.086 0 .36-.032.664-.096.921-.064.257-.163.474-.3.653-.135.18-.33.31-.58.392-.252.083-.54.125-.87.125-.865 0-1.55-.26-2.055-.785-.5-.524-.75-1.22-.75-2.086 0-.834.24-1.498.723-1.993.482-.494 1.144-.74 1.986-.74.33 0 .658.037.984.113.326.076.562.17.705.28.143.112.21.218.21.32 0 .094-.046.141-.14.141h-.307c-.094 0-.14.047-.14.14v.956c0 .094.046.14.14.14h3.064c.094 0 .14-.046.14-.14v-.82c0-.094-.047-.141-.14-.141h-.194c-.094 0-.14-.046-.14-.14a2.655 2.655 0 0 0-.177-.93c-.235-.734-.605-1.26-1.175-1.65-.57-.39-1.305-.603-2.105-.603zM5.318 3.59c-.96 0-1.567.25-1.822.747-.256.497-.383 1.264-.383 2.3 0 1.036.127 1.802.383 2.3.255.497.862.746 1.822.746.96 0 1.567-.249 1.822-.746.256-.498.383-1.264.383-2.3 0-1.036-.127-1.803-.383-2.3-.255-.497-.862-.747-1.822-.747zm-1.05 7.435v9.976h2.1v-9.976h-2.1z"/>
-                        </svg>
-                    </a>
-                    <a href="https://orcid.org/0009-0002-4650-8128" target="_blank" class="hero-icon" title="ORCID">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c2.359 0 4.053-1.666 4.053-3.722 0-2.025-1.638-3.722-4.053-3.722h-2.297z"/>
-                        </svg>
-                    </a>
-                    <a href="https://verification.pec.org.pk/v/eV/sED/i.aspx?eid=31392F303230353731" target="_blank" class="hero-icon" title="PEC Verification">
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M12 0L1 6v6.5c0 6.937 4.793 13.437 11 15.5 6.207-2.063 11-8.563 11-15.5V6L12 0zm0 2.18l9 4.32v6c0 5.937-4.168 11.683-9 13.5-4.832-1.817-9-7.563-9-13.5V6.5l9-4.32zM11 7v2h2V7h-2zm0 4v6h2v-6h-2z"/>
-                        </svg>
-                    </a>
-                </div>
+<header>
+ <h1>Muhammad Noman</h1>
+ <div class="contact">
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2zm2 2v.5l8 5 8-5V7zm16 2.8-8 5-8-5V17h16z"/></svg><a href="mailto:noman@dgist.ac.kr">noman@dgist.ac.kr</a></span>
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.6 22.4c.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.5-3.9-1.5-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.7.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.5 11.5 0 0 0 12 .5"/></svg><a href="https://github.com/engrmnoman">github.com/engrmnoman</a></span>
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18v18H3zm4.2 6.8H5V18h2.2zm-1.1-3.5a1.3 1.3 0 1 0 0 2.6 1.3 1.3 0 0 0 0-2.6M19 13.3c0-2.2-1.2-3.6-3.2-3.6-1.2 0-1.9.6-2.2 1.1V9.8h-2.1V18h2.2v-4.3c0-1.1.4-1.9 1.5-1.9 1 0 1.5.8 1.5 1.9V18H19z"/></svg><a href="https://linkedin.com/in/engrmnoman">linkedin.com/in/engrmnoman</a></span>
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><text x="12" y="16.2" text-anchor="middle" font-size="11" font-weight="700" font-family="Arial" fill="#fff">iD</text></svg><a href="https://orcid.org/0009-0002-4650-8128">ORCID</a></span>
+  <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.3 7 13 7 13s7-7.7 7-13a7 7 0 0 0-7-7m0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5"/></svg>Daegu, South Korea</span>
+ </div>
+</header>
 
-            </div>
-            
-            <div class="hero-photo-container">
-                <img src="nomanphoto.png" alt="Muhammad Noman" class="hero-photo">
-            </div>
-        </div>
-    </section>
+<h2>Summary</h2>
+<p>I am a Graduate Research Student in the Department of Computer Engineering at the Computational Optics for BioPhotonics Imaging Lab in DGIST, focusing on the development of GPU-accelerated imaging systems for clinical applications.</p>
+<p>My current work centers on building a GPU-based software pipeline for hardware-integrated, real-time clinical imaging, while also exploring deep learning applications in ultrasound and OCT. I am interested in research-driven engineering and R&amp;D roles at the intersection of medical imaging, computational optics, AI, and GPU-accelerated systems.</p>
+<p>I hold a Master’s degree in Robotics Engineering and a Bachelor’s degree in Software Engineering. My Master’s research involved developing GPU-based real-time ultrasound flow imaging systems, including RF signal processing, beamforming, clutter filtering, GPU acceleration, and deep learning–based enhancement.</p>
+<p>Before moving into research, I worked as a Full-Stack Software Engineer in the healthcare and government sectors, where I developed a Hospital Management System for a tertiary medical center, built an online Character &amp; Clearance Certificate system for law enforcement, and created dashboards and monitoring systems for public infrastructure projects.</p>
+<p>I'm passionate about leveraging parallel computing to push the boundaries of real-time medical diagnostics. With a background in software engineering and extensive experience in machine learning, I bridge the gap between theoretical algorithms and practical, deployable medical imaging systems.</p>
 
-    <!-- About Section -->
-<!-- About Section -->
-<section id="about">
-    <h2>About Me</h2>
-    <div class="about-content">
-        <div class="about-text">
-            <p>
-                I am a Graduate Research Student in the Department of Computer Engineering at the Computational Optics for BioPhotonics Imaging Lab in DGIST, focusing on the development of GPU-accelerated imaging systems for clinical applications.
-</p><p>
-My current work centers on building a GPU-based software pipeline for hardware-integrated, real-time clinical imaging, while also exploring deep learning applications in ultrasound and OCT. I am interested in research-driven engineering and R&D roles at the intersection of medical imaging, computational optics, AI, and GPU-accelerated systems.
-</p><p>
-I hold a Master’s degree in Robotics Engineering and a Bachelor’s degree in Software Engineering. My Master’s research involved developing GPU-based real-time ultrasound flow imaging systems, including RF signal processing, beamforming, clutter filtering, GPU acceleration, and deep learning–based enhancement.
-</p><p>
-Before moving into research, I worked as a Full-Stack Software Engineer in the healthcare and government sectors, where I developed a Hospital Management System for a tertiary medical center, built an online Character & Clearance Certificate system for law enforcement, and created dashboards and monitoring systems for public infrastructure projects.
-            </p>
-            <p>
-                I'm passionate about leveraging parallel computing to push the boundaries of real-time medical 
-                diagnostics. With a background in software engineering and extensive experience in machine learning, 
-                I bridge the gap between theoretical algorithms and practical, deployable medical imaging systems.
-            </p>
-        </div>
-    </div>
-</section>
+<h2>Education</h2>
+<div class="e"><div class="eh"><span><b>MSc in Robotics Engineering</b> (CGPA 3.58/4.30) <span class="meta"><i>|</i>DGIST<i>|</i>Daegu, South Korea</span></span><span class="date">Aug 2023 – Aug 2025</span></div>
+ <ul><li><b>Thesis:</b> <a href="https://dgist.dcollection.net/srch/srchDetail/200000888299"><em>Real-time GPU-Accelerated Ultra-Fast Flow Imaging: System Development, Validation and Potential Applications</em></a></li><li><b>Key Courses:</b> CUDA Programming, Deep Learning Lab, Medical Imaging, Advanced Deep Learning, Advanced Medical Imaging, Biomedical Optics, Applied Math</li></ul></div>
+<div class="e"><div class="eh"><span><b>BSc in Software Engineering</b> (CGPA 3.79/4.00) <span class="meta"><i>|</i>University of Science and Technology Bannu<i>|</i>Bannu, Pakistan</span></span><span class="date">Aug 2015 – Dec 2019</span></div>
+ <ul><li><b>Thesis:</b> <a href="https://drive.google.com/file/d/1VzRtS23tqnotPAduPRCyAbHyk53MJ_WV/view?usp=drive_link"><em>Contact Meestri: An Android-Based Application to find and call Nearest Mechanic Service in case of Emergency</em></a></li><li><b>Key Courses:</b> Object Oriented Programming, Machine Learning, Data Structures &amp; Algorithms, Linear Algebra, Software Quality Assurance, Database Systems, Software Engineering</li></ul></div>
+<div class="e"><div class="eh"><span><b>Advanced Computer Architecture Summer School</b> (CGPA 4.00/4.00) <span class="meta"><i>|</i>University of Washington<i>|</i>Online</span></span><span class="date">June – July 2024</span></div>
+ <ul><li>High-performance programming for Intel CPUs and NVIDIA GPUs; implemented GPU-accelerated signal/image/video processing algorithms</li></ul></div>
 
-    <!-- Education Section -->
-    <section id="education">
-        <h2>Education</h2>
-        <div class="education-grid">
-            <div class="education-card">
-                <div class="education-header">
-                    <div>
-                        <div class="education-title">MS in Robotics Engineering</div>
-                        <div class="education-institution">
-                            Daegu Gyeongbuk Institute of Science & Technology (DGIST), South Korea
-                        </div>
-                    </div>
-                    <div class="education-date">Aug 2023 - Aug 2025</div>
-                </div>
-                <!-- <p><strong>GPA:</strong> 3.58/4.30 (92.8/100)</p> -->
-                <p><strong>Thesis:</strong> "<a href="https://dgist.dcollection.net/srch/srchDetail/200000888299" target="_blank" style="color: var(--primary-color);">Real-time GPU-accelerated Ultra-Fast Flow imaging: System Development, Validation and Potential Applications</a>"</p>
-                <ul class="education-details">
-                    <li><strong>Research Focus:</strong> GPU-based Parallel Beamforming, GPU-based Adaptive Parallel Clutter Filtering, Software Development and Integration with Hardware for Ultrasound Signal Processing</li>
-                    <li><strong>Key Courses:</strong>Deep Learning Lab, Medical Imaging, CUDA Programming, Advanced Deep Learning, Advanced Medical Imaging Technology, Vision/Image Processing, Measurement and Signal Processing in Medicine, Applied Mathematics, </li>
-                </ul>
-            </div>
+<h2>Research &amp; professional experience</h2>
+<div class="e"><div class="eh"><span><b>Post-MS Researcher</b> <span class="meta"><i>|</i>Information &amp; Communication Engineering Research Center, DGIST<i>|</i>South Korea</span></span><span class="date">Nov 2025 – Present</span></div>
+ <ul><li>Developing a real-time <b>OCT imaging framework</b> in CUDA, C++, OpenGL and Qt with custom hardware integration (digitizers, galvo controllers, TGP110 drivers)</li><li>GPU kernels for coherent optical image reconstruction; configurable scan/scale UI; fixed banding artifacts via raster scan optimization</li></ul></div>
+<div class="e"><div class="eh"><span><b>Research Assistant</b> <span class="meta"><i>|</i>Advanced Ultrasound Research Laboratory, DGIST<i>|</i>South Korea</span></span><span class="date">Sep 2023 – Aug 2025</span></div>
+ <ul><li>Architected a real-time ultrafast flow imaging system: <b>4320 Hz</b> B-mode, <b>8 Hz</b> blood-flow maps; multi-transducer support (L7-4, L9, L11, L22)</li><li>CUDA DAS beamformer: <b>51× speedup</b> (2.31 ms GPU vs. 118.72 ms CPU); benchmarked DAS/DMAS/CF/MV, peak <b>1264× GPU acceleration</b></li><li><b>GPU Direct Memory Access</b> FIR filtering on Verasonics Vantage 256, removing the CPU bottleneck in raw RF acquisition</li><li>EVD-based clutter filtering for microvascular detection; validated <em>in vivo</em> (human carotid, kidney, mouse brain)</li></ul></div>
+<div class="e"><div class="eh"><span><b>Software Engineer</b> <span class="meta"><i>|</i>Khyber Pakhtunkhwa Technical Education &amp; Vocational Training Authority (KPTEVTA)<i>|</i>Peshawar, Pakistan</span></span><span class="date">Sep 2021 – Mar 2023</span></div>
+ <ul><li>Designed and developed an <b>HR Management System</b> for KPTEVTA to streamline and automate human resource management processes</li><li>Developed system functionalities to manage employee records and administrative HR operations, improving data organization and workflow efficiency</li></ul></div>
+<div class="e"><div class="eh"><span><b>Software Engineer (Backend)</b> <span class="meta"><i>|</i>Mardan Medical Complex, Medical Teaching Institute (MTI)<i>|</i>Mardan, Pakistan</span></span><span class="date">May – Aug 2021</span></div>
+ <ul><li>Developed a Hospital Management Information System in <b>PHP/CodeIgniter/MySQL</b>: modules for patient records, appointments, billing and medical staff management</li><li>Built features aligned with WHO essential health-system requirements, giving decision-makers at multiple levels continuous information support</li><li>Applied continuous integration and deployment practices to healthcare software releases</li><li>Trained hospital staff on system usage and integration, and supported users after go-live</li></ul></div>
+<div class="e"><div class="eh"><span><b>Software Engineer (Full-Stack)</b> <span class="meta"><i>|</i>Soft Web Solutions<i>|</i>Peshawar, Pakistan</span></span><span class="date">May 2020 – May 2021</span></div>
+ <ul><li>Built web applications for government projects using HTML, CSS, JavaScript, PHP and MySQL</li><li>Developed a monitoring application for the <b>PakhtunKhwa Energy Development Organization</b> covering Mini and Micro Hydro Power Plants across Khyber Pakhtunkhwa</li><li>Built tracking of physical and financial progress against Asian Development Bank payment schedules, with dashboards visualizing Disbursement Link Indicators (DLIs)</li><li>Designed a responsive interface for field data collection and centralized reporting</li></ul></div>
+<div class="e"><div class="eh"><span><b>Junior Machine Learning Engineer</b> <span class="meta"><i>|</i>One Big Soft<i>|</i>Mardan, Pakistan</span></span><span class="date">Nov 2019 – Jan 2020</span></div>
+ <ul><li>Worked on an enterprise web-based hospital management application, implementing machine learning features for data analysis and automation</li></ul></div>
+<div class="e"><div class="eh"><span><b>Freelance Software Engineer</b> <span class="meta"><i>|</i>Upwork<i>|</i>Remote</span></span><span class="date">Oct 2018 – Dec 2021</span></div>
+ <ul><li>Built and maintained websites and web applications for international clients</li><li>Led end-to-end development of an <b>Online Character and Clearance Certificate System</b> for Sindh Police (Jun – Dec 2021): requirements gathering, architecture and implementation in PHP/MySQL</li><li>Implemented security measures protecting sensitive data, identity verification and real-time status tracking, and integrated the system with existing police infrastructure</li></ul></div>
 
-            <div class="education-card">
-                <div class="education-header">
-                    <div>
-                        <div class="education-title">BSc Software Engineering</div>
-                        <div class="education-institution">
-                            University of Science and Technology (UST), Bannu, Pakistan
-                        </div>
-                    </div>
-                    <div class="education-date">2016 - 2020</div>
-                </div>
-                <!-- <p><strong>CGPA:</strong> 3.79/4.00</p> -->
-           <p><strong>Thesis:</strong> "<a href="https://drive.google.com/file/d/1VzRtS23tqnotPAduPRCyAbHyk53MJ_WV/view?usp=drive_link" target="_blank" style="color: var(--primary-color);">Contact Meestri - An Android-Based Application to find and call Nearest Mechanic Service in case of Emergency</a>"</p>
-                
-                <ul class="education-details">
-                    <li><strong>Achievement:</strong> Overall 2nd Position in Department</li>
-                    <li><strong>Scholarship:</strong> Merit Scholarship Holder (2016-2020)</li>
-                    <li><strong>Key Courses:</strong> Object Oriented Programming, Data Structures and Algorithms, Software Engineering Project Management, Web Engineering, Database Systems, Software Quality Engineering, Computer Communication and Networks, Digital Logic Design, Semantic Web, Machine Learning, Calculus, Linear Algebra, Computer Organization and Architecture, Differential Equations </li>
-                </ul>
-            </div>
+<h2>Technical skills</h2>
+<dl class="tb">
+ <dt>Systems / GPU</dt><dd>C/C++, CUDA, OpenGL, Qt/C++, MATLAB, GPU Direct Memory Access, memory hierarchy optimization</dd>
+ <dt>AI / Imaging</dt><dd>PyTorch, TensorFlow, NumPy, Pandas, deep learning pipelines, medical imaging (ultrasound, OCT), beamforming, clutter filtering</dd>
+ <dt>Backend</dt><dd>Python, FastAPI, Django, PHP, CodeIgniter, .NET, REST APIs</dd>
+ <dt>Frontend</dt><dd>ReactJS, VueJS, JavaScript, HTML/CSS, Bootstrap</dd>
+ <dt>Data &amp; DevOps</dt><dd>MySQL, SQL, Git, Docker, Linux, CMake</dd>
+</dl>
 
-            <div class="education-card">
-                <div class="education-header">
-                    <div>
-                        <div class="education-title">Advanced Computer Architecture Summer School</div>
-                        <div class="education-institution">University of Washington</div>
-                    </div>
-                    <div class="education-date">June - July 2024</div>
-                </div>
-                <ul class="education-details">
-                    <li>Intensive program on high-performance programming for Intel CPUs and NVIDIA GPUs</li>
-                    <li>Expertise in parallel computing architectures and CUDA optimization</li>
-                    <li>Developed algorithms for GPU-accelerated signal/image/video processing</li>
-                </ul>
-            </div>
-        </div>
-    </section>
+<h2>Academic projects</h2>
+<div class="pj"><div class="eh"><b>The Ultrafast Flow Bench: Interactive Explainer of the MS Thesis System</b><span class="tags">JavaScript · Beamforming · EVD · 2026</span></div>
+ <p>Interactive walkthrough of the real-time flow imaging system, from probe and Vantage 256 to GPU, with plane-wave compounding and the EVD clutter filter running live in the browser. <a href="https://engrmnoman.github.io/ultrafast-flow-bench/">[Open]</a> <a href="https://github.com/engrmnoman/ultrafast-flow-bench">[Source]</a></p></div>
+<div class="pj"><div class="eh"><b>RetinaMind: Multimodal Deep Learning for OCT-Based Retinal Disease Classification</b><span class="tags">PyTorch · Swin Transformer · LoRA · DGIST 2025–Present</span></div>
+ <p>First-author multimodal architecture combining a Swin-B vision backbone with LoRA adaptation and a metadata-conditioned cross-modal attention module. In preparation for IEEE TMI.</p></div>
+<div class="pj"><div class="eh"><b>LungLiteUS: AI-Powered Portable Ultrasound Lung Diagnostics</b><span class="tags">Python · TensorFlow · FastAPI · DGIST 2024</span></div>
+ <p>Lightweight CNN (normal / COVID-19 / pneumonia), <b>88% accuracy</b>; FastAPI backend serving the model behind a web interface for resource-limited clinical settings. Submitted to IEEE SNPD 2025.</p></div>
 
-    <!-- Research Experience -->
-    <section id="research">
-        <h2>Research Experience</h2>
-        <div class="research-grid">
-            <div class="research-item">
-                <h3>Post-MS Researcher</h3>
-                <p><strong>Information and Communication Engineering Research Center, DGIST</strong></p>
-                <p><em>2025 - Present</em></p>
-                <ul>
-                    <li>Developing GPU-accelerated algorithms for real-time Coherent Optical imaging using CUDA, C++, OpenGL, Qt++</li>
-                    <li>Designing framework for OCT Imaging with improved computational efficiency</li>
-                </ul>
-            </div>
+<h2>Software engineering projects</h2>
+<div class="pj"><div class="eh"><b>Hospital Management Information System (HMIS), MTI Mardan Medical Complex</b><span class="tags">PHP · CodeIgniter · MySQL · 2021</span></div>
+ <p>Management support system for healthcare decision-making with modules for patient records, appointments, billing and medical staff. Included features aligned with WHO essential health-system requirements, used CI/CD practices, and delivered staff training.</p></div>
+<div class="pj"><div class="eh"><b>Online Character &amp; Clearance Certificate System, Sindh Police</b><span class="tags">PHP · MySQL · Security · API Integration · 2021</span></div>
+ <p>Led end-to-end development (requirements, architecture, implementation). Added security for sensitive data, identity verification and real-time status tracking, integrated with existing police infrastructure, and reduced certificate issuance time.</p></div>
+<div class="pj"><div class="eh"><b>Web-Based Monitoring Application, PakhtunKhwa Energy Development Organization</b><span class="tags">PHP · MySQL · Bootstrap · JavaScript · 2020</span></div>
+ <p>Monitored Mini and Micro Hydro Power Plants across Khyber Pakhtunkhwa, tracking physical and financial progress against Asian Development Bank payment schedules, with DLI dashboards and a responsive interface for field data collection.</p></div>
+<div class="pj"><div class="eh"><b>Sentiment Analysis of Pakistan-Related Tweets</b><span class="tags">Python · NLTK · TextBlob · Tweepy · 2019</span></div>
+ <p>Classified 78,923 tweets as positive, negative or neutral, with country-specific context awareness to improve accuracy.</p></div>
 
-            <div class="research-item">
-                <h3>Gradaduate Research Assistant</h3>
-                <p><strong>Advanced Ultrasound Research Laboratory, DGIST</strong></p>
-                <p><em>2023 - 2025</em></p>
-                <ul>
-                    <li>Developed GPU-accelerated algorithms for real-time ultrasound imaging using CUDA and C++</li>
-                    <li>Implemented Parallel Beamforming for real-time ultrasound imaging using CUDA and C++</li>
-                    <li>Implemented EVD-based clutter filtering algorithms for microvascular flow detection</li>
-                    <li>Created optimized signal processing pipelines for high-frame-rate ultrasound acquisition</li>
-                    <li>Validated system through phantom and in vivo studies (human carotid, kidney, mouse brain)</li>
-                </ul>
-            </div>
+<h2>Selected publications</h2>
+<div class="pub"><div class="eh"><span class="au"><b>Noman M.</b>, Kim M., Guezzi N., Lee S., Jeon D., Yu J.</span><span class="date">2026</span></div><div class="ti"><b>Acceleration of DAS Beamformer with GPU Memory Hierarchy Optimization for Real-Time Ultrafast Doppler.</b> <em>SPIE Medical Imaging 2026</em>, Canada. <a href="https://doi.org/10.1117/12.3086561">[DOI]</a></div></div>
+<div class="pub"><div class="eh"><span class="au"><b>Noman M.</b>, Guezzi N., Yu J. [In Preparation]</span><span class="date">2025</span></div><div class="ti"><b>Real-Time GPU-Accelerated Ultra-Fast Flow Imaging: System Development &amp; Validation.</b> <em>IEEE Transactions on UFFC</em>. <a href="https://drive.google.com/file/d/1TmoBqry8kXEBAxshTS7_JXGamXbMqOnz/view?usp=sharing">[Preprint]</a> <a href="https://youtu.be/0s0LqtZIjbc">[Demo 1]</a> <a href="https://youtu.be/H1snxo361bo">[Demo 2]</a> <a href="https://youtu.be/AO7aczPwKYY">[Demo 3]</a></div></div>
+<div class="pub"><div class="eh"><span class="au">Guezzi N., <b>Noman M.</b>, Yu J.</span><span class="date">2025</span></div><div class="ti"><b>Deep Learning-Based Clutter Suppression for Single-Shot Ultrasound Flow Imaging.</b> <em>IEEE IUS 2025</em>, Netherlands. <a href="https://doi.org/10.1109/IUS62464.2025.11201282">[DOI]</a></div></div>
+<div class="pub"><div class="eh"><span class="au">Guezzi N., …, <b>Noman M.</b> et al.</span><span class="date">2025</span></div><div class="ti"><b>Contrast Agent-Free 3D Ultrasound Vascular Imaging with Row-Column Array.</b> <em>Ultrasonics</em>. <a href="https://doi.org/10.1016/j.ultras.2025.107805">[DOI]</a></div></div>
+<div class="pub"><div class="eh"><span class="au">Shin H., …, <b>Noman M.</b> et al.</span><span class="date">2025</span></div><div class="ti"><b>ULM Lite: Ultrasound Localization Microscopy with Resource-Efficient Signal Processing.</b> <em>Ultrasonics</em>. <a href="https://doi.org/10.1016/j.ultras.2025.107849">[DOI]</a></div></div>
+<div class="pub"><div class="eh"><span class="au"><b>Noman M.</b></span><span class="date">2026</span></div><div class="ti"><b>LungLiteUS: AI-Powered Portable Ultrasound for Lung Diagnostics in Resource-Limited Settings.</b> <em>TechRxiv</em>. <a href="https://doi.org/10.36227/techrxiv.177223106.65474087/v1">[Preprint]</a></div></div>
+<div class="pub"><div class="eh"><span class="au"><b>Noman M.</b></span><span class="date">2026</span></div><div class="ti"><b>GPU-Accelerated FIR Filtering of Raw Ultrasound RF Data on the Verasonics Vantage 256 via GPU Direct Memory Access.</b> <em>TechRxiv</em>. <a href="https://doi.org/10.36227/techrxiv.177223106.60056794/">[Preprint]</a></div></div>
 
-            <div class="research-item">
-                <h3>Undergraduate Research Intern</h3>
-                <p><strong>Machine Learning for Software Engineering Lab, UST Bannu</strong></p>
-                <p><em>2018 - 2019</em></p>
-                <ul>
-                    <li>Implemented sentiment analysis of Twitter posts using TextBlob, NLTK, and Tweepy</li>
-                    <li>Collaborated on data analysis and classification algorithms for large datasets</li>
-                </ul>
-            </div>
-        </div>
-    </section>
+<h2>Honors &amp; certifications</h2>
+<div class="hr"><span>DGIST Fully Funded MS Scholarship <span class="meta">(Daegu, Korea)</span></span><span class="date">2023–25</span></div>
+<div class="hr"><span><b>Winner</b>, Khyber Pakhtunkhwa Youth Innovation Challenge (UNDP) <span class="meta">(Pakistan)</span></span><span class="date">2019</span></div>
+<div class="hr"><span>Campus Director, <em>Hult Prize Foundation</em> at UST Bannu <span class="meta">(Pakistan)</span></span><span class="date">2018–19</span></div>
+<div class="hr"><span>Winner, Prime Minister’s Laptop Scheme <span class="meta">(Pakistan)</span></span><span class="date">2018</span></div>
+<div class="hr"><span>Merit Scholarship + <b>2nd Position</b>, Dept. of Software Engineering, UST Bannu <span class="meta">(Pakistan)</span></span><span class="date">2015–19</span></div>
+<div class="hr"><span>PEC Registered Engineer <a href="https://verification.pec.org.pk/v/eV/sED/i.aspx?eid=31392F303230353731">(COMP/20571)</a>, IBM Python for Data Science, Web App Penetration Testing, Semantic Web Associate <span class="meta">(Pakistan)</span></span><span class="date">Active</span></div>
 
-    <!-- Publications -->
-    <section id="publications" style="background: var(--bg-light);">
-        <h2>Selected Publications</h2>
-        <div>
-            <div class="publication-item">
-                <div class="publication-title">
-                    Acceleration of Delay-and-Sum Beamformer with Optimization of GPU Memory Hierarchy for Real-Time Ultrafast Doppler
-                </div>
-                <div class="publication-details">
-                    <strong>Noman, M.</strong>, Myeongchan, K., Nizar, G., et al. | <a href="https://doi.org/10.1117/12.3086561" target="_blank" style="color: var(--primary-color);">SPIE Medical Imaging 2026 Canada</a>
-                </div>
-            </div>
-              <div class="publication-item">
-                <div class="publication-title">
-                    Real-time GPU-accelerated ultra-fast flow imaging: System Development, Validation, and Potential Applications
-                </div>
-                <div class="publication-details">
-                    <strong>Noman, M.</strong>, Nizar, G., Yu, J. | In Preparation for IEEE TUFFC | 
-                    <a href="https://youtu.be/0s0LqtZIjbc" target="_blank" style="color: var(--primary-color);">Demo 1</a> | 
-                    <a href="https://youtu.be/H1snxo361bo" target="_blank" style="color: var(--primary-color);">Demo 2</a> | 
-                    <a href="https://youtu.be/AO7aczPwKYY" target="_blank" style="color: var(--primary-color);">Demo 3</a> | 
-                    <a href="https://drive.google.com/file/d/1TmoBqry8kXEBAxshTS7_JXGamXbMqOnz/view?usp=sharing" target="_blank" style="color: var(--primary-color);">PDF</a>
-                </div>
-            </div>
-            <div class="publication-item">
-                <div class="publication-title">
-                    Deep Learning-Based Clutter Suppression for Single-Shot Ultrasound Flow Imaging
-                </div>
-                <div class="publication-details">
-                    Nizar, G., <strong>Noman, M.</strong>, Yu, J. | IEEE IUS 2025, Netherlands | <a href="https://doi.org/10.1109/IUS62464.2025.11201282" target="_blank" style="color: var(--primary-color);">DOI: 10.1109/IUS62464.2025.11201282</a>
-                </div>
-            </div>
-
-          
-
-            <div class="publication-item">
-                <div class="publication-title">
-                    Contrast agent-free 3D ultrasound deep-depth vascular imaging with a 2D row column addressed Array
-                </div>
-                <div class="publication-details">
-                    Nizar, G., Sangheon, L., et al., <strong>Noman, M.</strong>, et al. | Ultrasonics | <a href="https://doi.org/10.1016/j.ultras.2025.107805" target="_blank" style="color: var(--primary-color);">DOI: 10.1016/j.ultras.2025.107805</a>
-                </div>
-            </div>
-
-            <div class="publication-item">
-                <div class="publication-title">
-                    Ultrasound Localization Microscopy Lite (ULM Lite): Resource-Efficient Signal Processing Scheme
-                </div>
-                <div class="publication-details">
-                    Hyojin, S., et al., <strong>Noman, M.</strong>, et al. | Ultrasonics | <a href="https://doi.org/10.1016/j.ultras.2025.107849" target="_blank" style="color: var(--primary-color);">DOI: 10.1016/j.ultras.2025.107849</a>
-                </div>
-              </div>  
-                <div class="publication-item">
-                <div class="publication-title">
-                    RFDNet: Robust Frequency-Based Denoising for 3D Ultrasound Vascular Imaging Using a Row-Column Addressed Array.
-                </div>
-                <div class="publication-details">
-                    Dongkyu, J., et al., <strong>Noman, M.</strong>, et al. | Ultrasonics Imaging | <a href="https://doi.org/10.1177/01617346251398442" target="_blank" style="color: var(--primary-color);">DOI: 10.1177/01617346251398442</a>
-                </div>
-            </div>
-             <div class="publication-item">
-                <div class="publication-title">
-                    LungLiteUS: AI-Powered Portable Ultrasound for Lung Diagnostics in Resource-Limited Settings.
-                </div>
-                <div class="publication-details">
-                    <strong>Noman, M.</strong>, et al. | Techrxiv | <a href="https://doi.org/10.36227/techrxiv.177223106.65474087/v1" target="_blank" style="color: var(--primary-color);">DOI: https://doi.org/10.36227/techrxiv.177223106.65474087/v1</a>
-                </div>
-            </div>
-            <div class="publication-item">
-                <div class="publication-title">
-                    GPU-Accelerated FIR Filtering of Raw Ultrasound RF Data on the Verasonics Vantage 256 System via GPU Direct Memory Access, bypassing CPU.
-                </div>
-                <div class="publication-details">
-                    <strong>Noman, M.</strong>, et al. | Techrxiv | <a href="https://doi.org/10.36227/techrxiv.177223106.60056794/" target="_blank" style="color: var(--primary-color);">DOI: https://doi.org/10.36227/techrxiv.177223106.60056794/</a>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Skills Section -->
-    <section id="skills">
-        <h2>Technical Skills</h2>
-        <div class="skills-container">
-            <div class="skill-category">
-                <h3>🔬 Medical Imaging</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Ultrasound Signal Processing</span>
-                    <span class="skill-tag">Beamforming</span>
-                    <span class="skill-tag">Clutter Filtering</span>
-                    <span class="skill-tag">Flow Imaging</span>
-                    <span class="skill-tag">Verasonics 256 System</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3>⚡ GPU & Parallel Computing</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">CUDA</span>
-                    <span class="skill-tag">GPGPU</span>
-                    <span class="skill-tag">OpenGL</span>
-                    <span class="skill-tag">Memory Optimization</span>
-                    <span class="skill-tag">Parallel Algorithms</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3>💻 Programming Languages</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">C/C++</span>
-                    <span class="skill-tag">Qt C++</span>
-                    <span class="skill-tag">Python</span>
-                    <span class="skill-tag">MATLAB</span>
-                    <span class="skill-tag">JavaScript</span>
-                    <span class="skill-tag">PHP</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3>🤖 AI & Machine Learning</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">TensorFlow</span>
-                    <span class="skill-tag">PyTorch</span>
-                    <span class="skill-tag">Keras</span>
-                    <span class="skill-tag">NumPy</span>
-                    <span class="skill-tag">Pandas</span>
-                    <span class="skill-tag">Deep Learning</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3>🌐 Web Technologies</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">HTML/CSS</span>
-                    <span class="skill-tag">Vue.js</span>
-                    <span class="skill-tag">React</span>
-                    <span class="skill-tag">Nuxt</span>
-                    <span class="skill-tag">Django</span>
-                    <span class="skill-tag">CodeIgniter</span>
-                </div>
-            </div>
-
-            <div class="skill-category">
-                <h3>🛠️ Tools & Others</h3>
-                <div class="skill-tags">
-                    <span class="skill-tag">Git</span>
-                    <span class="skill-tag">MySQL</span>
-                    <span class="skill-tag">Software Testing</span>
-                    <span class="skill-tag">Requirements Engineering</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-<!-- Projects Section -->
-<section id="projects" style="background: var(--bg-light);">
-    <h2>Featured Projects</h2>
-    <div class="projects-grid">
-        <!-- Project 1: Real-time GPU-Accelerated Ultrafast Flow Imaging -->
-        <div class="project-card">
-           
-            <div class="project-content">
-                <h3 class="project-title">Real-time GPU-Accelerated Ultrafast Flow Imaging</h3>
-                <p class="project-description">
-                    Master's thesis project developing real-time ultrasound imaging system with CUDA-accelerated 
-                    beamforming and adaptive EVD-based clutter filtering. Achieved 4320 Hz for B-mode and 8 Hz 
-                    for blood flow imaging.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-badge">CUDA</span>
-                    <span class="tech-badge">C++</span>
-                    <span class="tech-badge">Signal Processing</span>
-                    <span class="tech-badge">Real-time Systems</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Project 2: LungLiteUS -->
-        <div class="project-card">
-            <div class="project-content">
-                <h3 class="project-title">LungLiteUS: AI-Powered Portable Ultrasound</h3>
-                <p class="project-description">
-                    Developed a lightweight AI model for analyzing lung ultrasound images to detect COVID-19 and 
-                    pneumonia. Designed for wireless ultrasound systems in resource-limited settings.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-badge">TensorFlow</span>
-                    <span class="tech-badge">FastAPI</span>
-                    <span class="tech-badge">CNN</span>
-                    <span class="tech-badge">Medical AI</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Project 3: GPU-Accelerated Beamforming -->
-        <div class="project-card">
-           
-             <div class="project-content">
-                <h3 class="project-title">GPU-Accelerated Beamforming with OpenGL</h3>
-                <p class="project-description">
-                    Implemented and compared four beamforming algorithms (DAS, DMAS, CF, MV) achieving up to 
-                    1264.7x speedup with GPU implementations. Demonstrated real-time ultrasound image reconstruction.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-badge">CUDA</span>
-                    <span class="tech-badge">OpenGL</span>
-                    <span class="tech-badge">C++</span>
-                    <span class="tech-badge">Performance Optimization</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Project 4: Hospital Management -->
-        <div class="project-card">
-            <div class="project-content">
-                <h3 class="project-title">Hospital Management Information System</h3>
-                <p class="project-description">
-                    Developed comprehensive HMIS for Mardan Medical Complex with modules for patient records, 
-                    appointments, billing, and medical staff management. Recognized by WHO standards.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-badge">PHP</span>
-                    <span class="tech-badge">CodeIgniter</span>
-                    <span class="tech-badge">MySQL</span>
-                    <span class="tech-badge">Healthcare IT</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Project 5: Character Certificate System -->
-        <div class="project-card">
-            <div class="project-content">
-                <h3 class="project-title">Online Character Certificate System</h3>
-                <p class="project-description">
-                    Led end-to-end development for Sindh Police with advanced security measures, real-time status 
-                    tracking, and integration with existing police infrastructure.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-badge">PHP</span>
-                    <span class="tech-badge">MySQL</span>
-                    <span class="tech-badge">Security</span>
-                    <span class="tech-badge">API Integration</span>
-                </div>
-            </div>
-        </div>
-
-        <!-- Project 6: Twitter Sentiment Analysis -->
-        <div class="project-card">
-            <div class="project-content">
-                <h3 class="project-title">Twitter Sentiment Analysis</h3>
-                <p class="project-description">
-                    Processed 78,923 tweets related to Pakistan for sentiment classification into positive, negative, 
-                    or neutral categories with country-specific context awareness.
-                </p>
-                <div class="project-tech">
-                    <span class="tech-badge">Python</span>
-                    <span class="tech-badge">NLTK</span>
-                    <span class="tech-badge">TextBlob</span>
-                    <span class="tech-badge">Tweepy</span>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>    <!-- Honors & Awards -->
-    <section id="awards">
-        <h2>Honors & Awards</h2>
-        <div class="awards-grid">
-            <div class="research-item">
-                <h3>🎓 DGIST Fully Funded Scholarship</h3>
-                <p>Master's degree scholarship (2023-2025)</p>
-            </div>
-            <div class="research-item">
-                <h3>🏆 Winner - KP Youth Innovation Challenge</h3>
-                <p>United Nations Development Programme (2019)</p>
-            </div>
-            <div class="research-item">
-                <h3>🎯 Campus Director - Hult Prize Foundation</h3>
-                <p>UST Bannu (2018-2019)</p>
-            </div>
-            <div class="research-item">
-                <h3>💻 Prime Minister's Laptop Scheme Winner</h3>
-                <p>Pakistan (2018)</p>
-            </div>
-            <div class="research-item">
-                <h3>📚 Merit Scholarship Holder</h3>
-                <p>UST Bannu (2016 - 2020)</p>
-            </div>
-            <div class="research-item">
-                <h3>🥈 2nd Position in Department</h3>
-                <p>Software Engineering, UST Bannu (2019)</p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Contact Section -->
-    <section id="contact" style="background: var(--bg-light);">
-        <h2>Get In Touch</h2>
-        <div class="contact-container">
-            <div>
-                <div class="contact-info">
-                    <div class="contact-item">
-                        <div class="contact-icon">📧</div>
-                        <div class="contact-details">
-                            <h4>Email</h4>
-                            <a href="mailto:noman@dgist.ac.kr">noman@dgist.ac.kr</a><br>
-                           
-                        </div>
-                    </div>
-
-                    <div class="contact-item">
-                        <div class="contact-icon">📍</div>
-                        <div class="contact-details">
-                            <h4>Location</h4>
-                            <p>R3-201, DGIST, Daegu, South Korea, 42988</p>
-                        </div>
-                    </div>
-
-            </div>
-
-         
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer>
-        <p>&copy; 2025 Muhammad Noman. All rights reserved.</p>
-    </footer>
-
-    <script>
-// Image Slider Functionality
-let currentSlides = [0, 0, 0, 0, 0, 0]; // Track current slide for each project
-
-function changeSlide(projectIndex, direction) {
-    const slider = document.querySelectorAll('.project-slider')[projectIndex];
-    const images = slider.querySelector('.slider-images');
-    const dots = slider.querySelectorAll('.slider-dot');
-    const totalSlides = dots.length;
-    
-    currentSlides[projectIndex] += direction;
-    
-    if (currentSlides[projectIndex] < 0) {
-        currentSlides[projectIndex] = totalSlides - 1;
-    } else if (currentSlides[projectIndex] >= totalSlides) {
-        currentSlides[projectIndex] = 0;
-    }
-    
-    updateSlider(projectIndex);
-}
-
-function goToSlide(projectIndex, slideIndex) {
-    currentSlides[projectIndex] = slideIndex;
-    updateSlider(projectIndex);
-}
-
-function updateSlider(projectIndex) {
-    const slider = document.querySelectorAll('.project-slider')[projectIndex];
-    const images = slider.querySelector('.slider-images');
-    const dots = slider.querySelectorAll('.slider-dot');
-    
-    images.style.transform = `translateX(-${currentSlides[projectIndex] * 100}%)`;
-    
-    dots.forEach((dot, index) => {
-        dot.classList.toggle('active', index === currentSlides[projectIndex]);
-    });
-}
-
-// Auto-play sliders (optional)
-setInterval(() => {
-    for (let i = 0; i < 6; i++) {
-        changeSlide(i, 1);
-    }
-}, 5000); // Change every 5 seconds
-        
-        // Smooth scrolling for navigation links
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function (e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth',
-                        block: 'start'
-                    });
-                }
-            });
-        });
-
-        // Add animation on scroll
-        const observerOptions = {
-            threshold: 0.1,
-            rootMargin: '0px 0px -100px 0px'
-        };
-
-        const observer = new IntersectionObserver((entries) => {
-            entries.forEach(entry => {
-                if (entry.isIntersecting) {
-                    entry.target.style.animation = 'fadeInUp 0.8s ease-out forwards';
-                }
-            });
-        }, observerOptions);
-
-        document.querySelectorAll('.education-card, .research-item, .project-card, .skill-category').forEach(el => {
-            observer.observe(el);
-        });
-    </script>
+<footer><span>© 2026 Muhammad Noman</span><span>References available on request</span></footer>
+</main>
 </body>
 </html>
